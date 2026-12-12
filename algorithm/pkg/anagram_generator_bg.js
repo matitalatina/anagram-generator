@@ -155,6 +155,10 @@ export function __wbg_next_af5ac6a08bb0a717() { return handleError(function (arg
 export function __wbg_prototypesetcall_13162965d1fe7aa3(arg0, arg1, arg2) {
     Uint8Array.prototype.set.call(getArrayU8FromWasm0(arg0, arg1), arg2);
 }
+export function __wbg_random_df36b90cd78a7d54() {
+    const ret = Math.random();
+    return ret;
+}
 export function __wbg_set_d2d33b52458e984a(arg0, arg1, arg2) {
     arg0[arg1 >>> 0] = arg2;
 }

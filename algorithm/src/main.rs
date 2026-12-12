@@ -60,7 +60,11 @@ fn main() {
         .filter(|w| w.chars().count() > min_chars_count)
         .collect();
     let voc_ref: HashSet<&str> = vocabulary.iter().map(|v| &v[..]).collect();
-    for r in anagram::Phrase::new(input_anagram).get_anagrams(&voc_ref) {
+    let seed = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map(|duration| duration.as_nanos() as u64)
+        .unwrap_or_default();
+    for r in anagram::Phrase::new(input_anagram).get_anagrams(&voc_ref, seed) {
         if r.len() <= max_word_count {
             println!("{:?}", r)
         }

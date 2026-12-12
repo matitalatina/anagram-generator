@@ -14,7 +14,8 @@ pub fn get_anagram(phrase: &str, dictionary: &JsValue) -> Result<JsValue, JsValu
     let dict: Vec<String> = serde_wasm_bindgen::from_value(dictionary.clone())
         .map_err(|err| JsValue::from_str(&err.to_string()))?;
     let dict_hash: HashSet<&str> = dict.iter().map(|w| w.as_str()).collect();
-    let anagrams = anagram::Phrase::new(phrase).get_anagrams(&dict_hash);
+    let seed = (js_sys::Math::random() * u64::MAX as f64) as u64;
+    let anagrams = anagram::Phrase::new(phrase).get_anagrams(&dict_hash, seed);
     serde_wasm_bindgen::to_value(&anagrams).map_err(|err| JsValue::from_str(&err.to_string()))
 }
 

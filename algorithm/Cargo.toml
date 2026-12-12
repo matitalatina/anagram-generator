@@ -13,6 +13,7 @@ default = ["console_error_panic_hook"]
 
 [dependencies]
 clap = "4.6"
+js-sys = "0.3"
 serde-wasm-bindgen = "0.6"
 wasm-bindgen = "0.2"
 
