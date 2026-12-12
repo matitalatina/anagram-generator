@@ -1,8 +1,10 @@
-import styled, { css } from "styled-components";
-import theme from "../../themes/default";
-import { ifProp } from 'styled-tools'
-import React, {MouseEvent} from 'react';
-import Link from './Link';
+import React from 'react'
+import styled, { css } from 'styled-components'
+import theme from '../../themes/default'
+import Link, { LinkProps } from './Link'
+
+const ifProp = (prop: string, ifTrue: string, ifFalse: string) =>
+  (props: { [key: string]: any }) => props[prop] ? ifTrue : ifFalse
 
 const styles = css`
   display: inline-flex;
@@ -34,21 +36,25 @@ const styles = css`
   }
 `
 
+type ButtonProps = LinkProps & {
+  type?: 'button' | 'submit' | 'reset',
+  disabled?: boolean,
+  transparent?: boolean,
+  reverse?: boolean,
+  palette?: string,
+  height?: string,
+  className?: string,
+  onClick?: (event: React.MouseEvent) => void,
+}
+
 const StyledLink = styled(({
   disabled, transparent, reverse, palette, height, theme, ...props
-}) => <Link {...props} />)`${styles}`
+}: ButtonProps & { theme?: unknown }) => <Link {...props} />)`${styles}`
 
 const Anchor = styled.a`${styles}`
 const StyledButton = styled.button`${styles}`
 
-type ButtonProps = {
-  type: 'button' | 'submit' | 'reset',
-  href?: string,
-  to?: string,
-  onClick?: (event: MouseEvent) => void,
-}
-
-const Button: React.FunctionComponent<ButtonProps> = ({ type = 'button', ...props } = {type: 'button'}) => {
+const Button: React.FC<ButtonProps> = ({ type = 'button', ...props }) => {
   if (props.to) {
     return <StyledLink {...props} />
   } else if (props.href) {

@@ -7,8 +7,8 @@ const Wrapper = styled.div`
   flex-direction: column;
   min-height: 100vh;
   box-sizing: border-box;
-  background-color: ${theme.palette.background};
-  color: ${theme.palette.foreground};
+  background-color: ${theme.palette.background[0]};
+  color: ${theme.palette.foreground[0]};
 `
 
 const Header = styled.header`
@@ -50,9 +50,10 @@ type PageTemplateProps = {
   sponsor?: React.ReactNode,
   footer?: React.ReactNode,
   contentCentered?: boolean,
+  children?: React.ReactNode,
 }
 
-const PageTemplate: React.FunctionComponent<PageTemplateProps> = ({
+const PageTemplate: React.FC<PageTemplateProps> = ({
   header, hero, sponsor, children, footer, contentCentered = false, ...props
 }) => {
   return (

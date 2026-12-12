@@ -1,5 +1,6 @@
 {
   "name": "anagram-generator",
+  "type": "module",
   "collaborators": [
     "Mattia Natali <matitalatina@gmail.com>"
   ],
@@ -7,9 +8,13 @@
   "files": [
     "anagram_generator_bg.wasm",
     "anagram_generator.js",
+    "anagram_generator_bg.js",
     "anagram_generator.d.ts"
   ],
-  "module": "anagram_generator.js",
+  "main": "anagram_generator.js",
   "types": "anagram_generator.d.ts",
-  "sideEffects": "false"
+  "sideEffects": [
+    "./anagram_generator.js",
+    "./snippets/*"
+  ]
 }

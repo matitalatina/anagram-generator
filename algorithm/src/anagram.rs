@@ -84,9 +84,7 @@ impl<'a> Phrase<'a> {
     candidates: Vec<&'b Phrase<'a>>,
   ) -> Vec<Vec<&'b Phrase<'a>>> {
     if self.is_exhausted() {
-      let mut anagram_completed = Vec::new();
-      anagram_completed.push(candidates);
-      return anagram_completed;
+      return vec![candidates];
     }
     let (anagrams, new_candidates): (Vec<_>, Vec<_>) = dictionary
       .iter()
@@ -105,7 +103,7 @@ impl<'a> Phrase<'a> {
       })
       .unzip();
 
-    let processed_anagrams: Vec<_> = anagrams
+    anagrams
       .iter()
       .enumerate()
       .flat_map(|(i, (a, new_entry))| {
@@ -114,8 +112,7 @@ impl<'a> Phrase<'a> {
         a.get_recursive_anagrams(&new_candidates[i..], candidates_with_new_entry)
       })
       .take(10)
-      .collect();
-    processed_anagrams
+      .collect()
   }
 
   fn is_exhausted(&self) -> bool {
@@ -177,15 +174,15 @@ mod tests {
   #[test]
   fn it_should_raise_error_if_overflow() {
     let mut phrase = Phrase::new("test");
-    assert_eq!(true, phrase.decrement(&Phrase::new("tettt")).is_err());
+    assert!(phrase.decrement(&Phrase::new("tettt")).is_err());
   }
 
   #[test]
   fn it_has_is_exhausted() {
     let mut phrase = Phrase::new("test");
-    assert_eq!(false, phrase.is_exhausted());
-    phrase.decrement(&Phrase::new("tset"));
-    assert_eq!(true, phrase.is_exhausted());
+    assert!(!phrase.is_exhausted());
+    let _ = phrase.decrement(&Phrase::new("tset"));
+    assert!(phrase.is_exhausted());
   }
 
   #[test]
@@ -195,12 +192,10 @@ mod tests {
       .iter()
       .cloned()
       .collect();
-    let mut expected_anagram: Vec<Vec<&str>> = Vec::new();
-    expected_anagram.push(vec!["ama", "latitanti"]);
-    expected_anagram.push(vec!["latina", "matita"]);
+    let expected_anagram: Vec<Vec<&str>> = vec![vec!["ama", "latitanti"], vec!["latina", "matita"]];
     let anagrams = phrase.get_anagrams(&dictionary);
     assert_eq!(2, anagrams.len());
-    assert_eq!(true, anagrams.iter().all(|a| expected_anagram.contains(a)));
+    assert!(anagrams.iter().all(|a| expected_anagram.contains(a)));
   }
 
   #[test]
@@ -208,15 +203,15 @@ mod tests {
     let phrase = Phrase::new("test");
     let phrase2 = Phrase::new("tst");
     let not_candidate = Phrase::new("tzst");
-    assert_eq!(true, phrase.is_candidate_for_anagram(&phrase2));
-    assert_eq!(false, phrase.is_candidate_for_anagram(&not_candidate));
+    assert!(phrase.is_candidate_for_anagram(&phrase2));
+    assert!(!phrase.is_candidate_for_anagram(&not_candidate));
   }
 
   #[test]
   fn it_filters_eligible() {
     let mut phrase = Phrase::new("test");
-    assert_eq!(false, phrase.is_exhausted());
-    phrase.decrement(&Phrase::new("tset"));
-    assert_eq!(true, phrase.is_exhausted());
+    assert!(!phrase.is_exhausted());
+    let _ = phrase.decrement(&Phrase::new("tset"));
+    assert!(phrase.is_exhausted());
   }
 }

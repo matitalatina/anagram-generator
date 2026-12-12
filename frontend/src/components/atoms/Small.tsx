@@ -6,9 +6,9 @@ type SmallProps = {
   centered?: boolean,
 }
 
-const Small: React.FunctionComponent<SmallProps> = styled.small<SmallProps>`
+const Small = styled.small<SmallProps>`
   font-family: ${theme.fonts.primary};
-  color: ${theme.palette.foreground};
+  color: ${theme.palette.foreground[0]};
   opacity: ${props => props.transparent ? 0.4 : 1};
   text-align: ${props => props.centered ? 'center' : 'auto'};
   font-size: 0.6rem;

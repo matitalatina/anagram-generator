@@ -36,13 +36,14 @@
 
 ### Requirements
 
-- [Node.js](https://nodejs.org/it/) `>= 10`.
+- [Node.js](https://nodejs.org/it/) `>= 22`.
 
-### Getting Started 
+### Getting Started
 
 - Go to `frontend` folder.
 - `npm install`.
 - `npm run start` to see it live locally.
+- `npm run build` to create a production bundle in `dist`.
 
 
 # Credits

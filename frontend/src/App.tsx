@@ -11,12 +11,12 @@ const GlobalStyle = createGlobalStyle`
   }
 `
 
-const App: React.SFC = () => {
+const App: React.FC = () => {
   return (
-    <React.Fragment>
+    <>
       <GlobalStyle />
       <AnagramPage />
-    </React.Fragment>
+    </>
   );
 }
 

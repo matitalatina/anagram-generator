@@ -18,11 +18,17 @@ module.exports = {
   output: {
     path: path.resolve(__dirname, "dist"),
     filename: "bootstrap.js",
+    clean: true,
+  },
+  experiments: {
+    asyncWebAssembly: true,
   },
   plugins: [
-    new CopyWebpackPlugin([
-      'src/index.html',
-      { from: 'public/**', transformPath: (targetPath) => targetPath.substr('public/'.length) },
-    ])
+    new CopyWebpackPlugin({
+      patterns: [
+        { from: 'src/index.html' },
+        { from: 'public', to: '.' },
+      ],
+    }),
   ],
 };

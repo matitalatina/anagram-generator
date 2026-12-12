@@ -1,7 +1,6 @@
 /* tslint:disable */
-/**
-* @param {string} phrase 
-* @param {any} dictionary 
-* @returns {any} 
-*/
+/* eslint-disable */
+
 export function get_anagram(phrase: string, dictionary: any): any;
+
+export function start(): void;

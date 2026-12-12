@@ -1,11 +1,9 @@
-import React from "react";
-import PropTypes from 'prop-types'
 import styled from 'styled-components'
 import theme from '../../themes/default'
 
-const Div: React.FunctionComponent = styled.div`
+const Div = styled.div`
   font-family: ${theme.fonts.primary};
-  color: ${theme.palette.foreground};
+  color: ${theme.palette.foreground[0]};
 `
 
 export default Div

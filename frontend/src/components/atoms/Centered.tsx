@@ -7,10 +7,10 @@ const Wrapper = styled.div`
   flex: 1;
   align-items: center;
   justify-content: center;
-  color: ${theme.palette.foreground};
+  color: ${theme.palette.foreground[0]};
 `
 
-const Centered: React.FunctionComponent<React.HTMLAttributes<HTMLDivElement>> = ({ children }) => {
+const Centered: React.FC<React.HTMLAttributes<HTMLDivElement>> = ({ children }) => {
   return (<Wrapper>{children}</Wrapper>)
 }
 
