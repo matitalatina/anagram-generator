@@ -498,4 +498,94 @@ mod tests {
         sorted.sort_unstable();
         assert_eq!(sorted, lengths);
     }
+
+    /// Exhaustive reference implementation used to cross-check the search.
+    fn all_anagrams<'a>(phrase: &str, dictionary: &HashSet<&'a str>) -> HashSet<Vec<&'a str>> {
+        fn walk<'a>(
+            words: &[&'a str],
+            remaining: &mut LetterCounts,
+            start: usize,
+            current: &mut Vec<&'a str>,
+            found: &mut HashSet<Vec<&'a str>>,
+        ) {
+            if remaining.is_empty() {
+                let mut anagram = current.clone();
+                anagram.sort_unstable();
+                found.insert(anagram);
+                return;
+            }
+            for (index, &word) in words.iter().enumerate().skip(start) {
+                let counts = LetterCounts::from_str(word);
+                if remaining.contains(&counts) {
+                    remaining.subtract(&counts);
+                    current.push(word);
+                    walk(words, remaining, index, current, found);
+                    current.pop();
+                    remaining.add(&counts);
+                }
+            }
+        }
+
+        let mut words: Vec<&'a str> = dictionary.iter().copied().collect();
+        words.sort_unstable();
+        let mut remaining = LetterCounts::from_str(phrase);
+        let mut found = HashSet::new();
+        walk(&words, &mut remaining, 0, &mut Vec::new(), &mut found);
+        found
+    }
+
+    #[test]
+    fn it_matches_an_exhaustive_search_on_small_dictionaries() {
+        let cases: [(&str, &[&str]); 3] = [
+            ("abc", &["a", "b", "c", "ab", "bc", "ac", "abc"]),
+            ("aabb", &["a", "b", "aa", "bb", "ab", "aab", "abb"]),
+            ("abcd", &["ab", "cd", "abc", "d", "a", "bcd", "abcd"]),
+        ];
+
+        for (phrase_text, words) in cases {
+            let phrase = Phrase::new(phrase_text);
+            let dictionary: HashSet<&str> = words.iter().copied().collect();
+            let expected = all_anagrams(phrase_text, &dictionary);
+            let actual_list = phrase.get_anagrams(&dictionary, 42);
+            let actual: HashSet<Vec<&str>> = actual_list.iter().cloned().collect();
+
+            assert!(actual.is_subset(&expected), "returned invalid anagrams");
+            if expected.len() <= MAX_ANAGRAMS {
+                assert_eq!(expected, actual, "missed anagrams for {dictionary:?}");
+            }
+
+            let lengths: Vec<usize> = actual_list.iter().map(Vec::len).collect();
+            let mut sorted = lengths.clone();
+            sorted.sort_unstable();
+            assert_eq!(sorted, lengths);
+        }
+    }
+
+    #[test]
+    fn it_always_returns_every_two_word_anagram_first() {
+        let dictionary: HashSet<&str> =
+            include_str!("../assets/110000_parole_italiane_con_nomi_propri.txt")
+                .lines()
+                .filter(|word| word.chars().count() > 4)
+                .collect();
+        let phrase = Phrase::new("angela pesenti gritti");
+
+        for seed in 0..5 {
+            let anagrams = phrase.get_anagrams(&dictionary, seed);
+
+            let has_two_word = anagrams.iter().any(|anagram| {
+                let mut words = anagram.clone();
+                words.sort_unstable();
+                words == vec!["serpeggianti", "talenti"]
+            });
+            assert!(has_two_word, "seed {seed} is missing serpeggianti/talenti");
+
+            if let Some(first_longer) = anagrams.iter().position(|anagram| anagram.len() > 2) {
+                assert!(
+                    anagrams[first_longer..].iter().all(|anagram| anagram.len() > 2),
+                    "seed {seed} returns a longer anagram before shorter ones"
+                );
+            }
+        }
+    }
 }

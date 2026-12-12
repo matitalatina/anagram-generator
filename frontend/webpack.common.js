@@ -15,6 +15,12 @@ module.exports = {
   resolve: {
     extensions: ['.tsx', '.ts', '.js'],
   },
+  snapshot: {
+    // `anagram` is a file: wasm dependency inside node_modules. Webpack treats
+    // node_modules as immutable by default, so without this the dev server
+    // keeps using a stale wasm build after `wasm-pack build`.
+    managedPaths: [],
+  },
   output: {
     path: path.resolve(__dirname, "dist"),
     filename: "bootstrap.js",
