@@ -29,6 +29,11 @@
 - Build in WASM with `wasm-pack build`.
 - You can find its node package in `pkg`.
 
+### Tests
+
+- `cargo test` to run the algorithm tests.
+- `wasm-pack test --node` to run the wasm integration tests.
+
 ## Frontend
 
 - You can find it `frontend` folder.
@@ -44,6 +49,11 @@
 - `npm install`.
 - `npm run start` to see it live locally.
 - `npm run build` to create a production bundle in `dist`.
+- `npm test` to run the frontend tests.
+
+The app consumes the wasm package from `../algorithm/pkg` (linked as the `anagram`
+dependency). After changing the Rust code, rebuild it with `wasm-pack build` in
+the `algorithm` folder, then rebuild or restart the frontend.
 
 
 # Credits
